@@ -1,0 +1,81 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+     <h3>simple calculator</h3>
+        <div id="calculator">
+            <input type="text" id="display" readonly aria-label="Calculator display">
+            <div id="buttons">
+                <button type="button" class="num">7</button>
+                <button type="button" class="num">8</button>
+                <button type="button" class="num">9</button>
+                <button type="button" class="op">/</button>
+                <button type="button" class="num">4</button>
+                <button type="button" class="num">5</button>
+                <button type="button" class="num">6</button>
+                <button type="button" class="op">*</button>
+                <button type="button" class="num">1</button>
+                <button type="button" class="num">2</button>
+                <button type="button" class="num">3</button>
+                <button type="button" class="op">-</button>
+                <button type="button" class="num">0</button>
+                <button type="button" class="num" id="clear">C</button>
+                <button type="button" class="op" id="equals">=</button>
+                <button type="button" class="op">+</button>
+            </div>
+        </div>
+        <script>
+        const display = document.getElementById("display");
+    const buttons = document.querySelectorAll("#buttons button");
+    let currentInput = "";
+    buttons.forEach(function(button) {
+        button.addEventListener('click', function() {
+            const value = button.textContent;
+            if (value === "C") {
+                currentInput = "";
+                display.value = "";
+            } else if (value === "=") {
+                try {
+                    currentInput = eval(currentInput);
+                    display.value = currentInput;
+                } catch (e) {
+                    display.value = "Error";
+                    currentInput = "";
+                }
+            } else {
+                currentInput += value;
+                display.value = currentInput;
+            }
+        })
+    })
+
+    // Keyboard support
+    document.addEventListener('keydown', function(e) {
+        const key = e.key;
+        if ((key >= '0' && key <= '9') || ['+', '-', '*', '/', '.'].includes(key)) {
+            currentInput += key;
+            display.value = currentInput;
+        } else if (key === 'Enter') {
+            try {
+                currentInput = eval(currentInput);
+                display.value = currentInput;
+            } catch (e) {
+                display.value = "Error";
+                currentInput = "";
+            }
+        } else if (key === 'Backspace') {
+            currentInput = currentInput.slice(0, -1);
+            display.value = currentInput;
+        } else if (key.toLowerCase() === 'c') {
+            currentInput = "";
+            display.value = "";
+        }
+    });
+</script>
+  </body>
+</html>
